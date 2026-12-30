@@ -56,5 +56,9 @@ API + 9 tests; effectiveStatus wired in C-016
 .
 lease CRUD, status moves, overlap 409, agent scope, 19 tests
 
+### C-017 (DONE)
+.
+payment CRUD, paidTotal on lease, 11 tests
+
 ## Later
 - Nothing parked.
