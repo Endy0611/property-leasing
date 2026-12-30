@@ -22,7 +22,11 @@ function buildBody(fields: FieldDef[], formData: FormData) {
     if (f.maxLength && raw.length > f.maxLength) {
       fieldErrors[f.name] = `${f.label} must be at most ${f.maxLength} characters`;
     }
-    if (f.type === "number") {
+    if (f.cast === "boolean") {
+      body[f.name] = raw === "true";
+    } else if (f.cast === "idList") {
+      body[f.name] = [Number(raw)];
+    } else if (f.type === "number") {
       const n = Number(raw);
       if (!Number.isFinite(n)) fieldErrors[f.name] = `${f.label} must be a number`;
       else if (f.min !== undefined && n < f.min) fieldErrors[f.name] = `${f.label} must be at least ${f.min}`;

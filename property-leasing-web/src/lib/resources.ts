@@ -2,8 +2,8 @@
  * One definition per resource. The same names as the API paths, DB tables and docs.
  * The generic screens (list, create, edit, delete) are built from this.
  */
-export type FieldType = "text" | "email" | "textarea" | "number" | "date" | "month" | "select" | "lookup";
-export type ResourceKey = "property-types" | "owners" | "agents" | "tenants" | "properties" | "leases" | "payments";
+export type FieldType = "text" | "email" | "textarea" | "number" | "date" | "month" | "select" | "lookup" | "password";
+export type ResourceKey = "property-types" | "owners" | "agents" | "tenants" | "properties" | "leases" | "payments" | "users" | "roles";
 
 export interface Option {
   value: string;
@@ -22,12 +22,14 @@ export interface FieldDef {
   /** For type "lookup": the resource whose records fill the dropdown. */
   lookup?: ResourceKey;
   hint?: string;
+  /** How the form value is sent: "boolean" for true/false selects, "idList" for a lookup that sends [id]. */
+  cast?: "boolean" | "idList";
 }
 
 export interface ColumnDef {
   key: string;
   label: string;
-  format?: "text" | "date" | "month" | "money" | "badge" | "number";
+  format?: "text" | "date" | "month" | "money" | "badge" | "number" | "list" | "yesno";
 }
 
 export interface ResourceDef {
@@ -240,6 +242,41 @@ export const RESOURCES: Record<ResourceKey, ResourceDef> = {
       { value: "amount", label: "Amount" },
     ],
     label: (r) => `${s(r, "paymentNo")} - ${s(r, "leaseNo")}`,
+  },
+  users: {
+    key: "users",
+    permission: "USER",
+    singular: "User",
+    plural: "Users",
+    searchHint: "Search by name or email",
+    fields: [
+      { name: "email", label: "Email", type: "email", required: true, maxLength: 150 },
+      { name: "fullName", label: "Full name", type: "text", required: true, maxLength: 120 },
+      { name: "password", label: "Password", type: "password", maxLength: 72, hint: "Required for a new user (8-72 characters, letters and digits). Leave empty to keep the current password." },
+      { name: "roleIds", label: "Role", type: "lookup", lookup: "roles", required: true, cast: "idList" },
+      { name: "agentId", label: "Linked agent", type: "lookup", lookup: "agents", hint: "Required for the AGENT role, not allowed for other roles." },
+      { name: "enabled", label: "Account", type: "select", required: true, cast: "boolean", options: [{ value: "true", label: "Enabled" }, { value: "false", label: "Disabled" }] },
+    ],
+    columns: [
+      { key: "email", label: "Email" },
+      { key: "fullName", label: "Name" },
+      { key: "roles", label: "Role", format: "list" },
+      { key: "agentName", label: "Agent" },
+      { key: "enabled", label: "Enabled", format: "yesno" },
+    ],
+    sorts: [{ value: "email", label: "Email" }, { value: "fullName", label: "Name" }],
+    label: (r) => s(r, "email"),
+  },
+  roles: {
+    key: "roles",
+    permission: "ROLE",
+    singular: "Role",
+    plural: "Roles",
+    searchHint: "",
+    fields: [],
+    columns: [{ key: "name", label: "Name" }],
+    sorts: [],
+    label: (r) => s(r, "name"),
   },
 };
 

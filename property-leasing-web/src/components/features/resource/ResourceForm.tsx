@@ -58,7 +58,7 @@ export function ResourceForm({ resource, id, fields, initial, lookups, readOnly 
                   ))}
                 </select>
               ) : (
-                <input {...common} type={f.type === "email" ? "email" : f.type} maxLength={f.maxLength} min={f.min} step={f.step} />
+                <input {...common} type={f.type === "email" ? "email" : f.type} autoComplete={f.type === "password" ? "new-password" : undefined} maxLength={f.maxLength} min={f.min} step={f.step} />
               )}
               {err ? <p id={`${eid}-err`} className="mt-1 text-xs text-red-700">{err}</p> : f.hint ? <p id={`${eid}-hint`} className="mt-1 text-xs text-slate-500">{f.hint}</p> : null}
             </div>

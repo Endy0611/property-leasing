@@ -32,9 +32,10 @@ export function deleteRecord(def: ResourceDef, id: string | number): Promise<Api
 
 /** Dropdown options for a lookup field. The API caps a page at 100 records. */
 export async function lookupOptions(def: ResourceDef): Promise<{ value: string; label: string }[]> {
-  const res = await apiFetch<PageResponse<RecordData>>(`/${def.key}`, { query: { size: 100 } });
+  const res = await apiFetch<PageResponse<RecordData> | RecordData[]>(`/${def.key}`, { query: { size: 100 } });
   if (!res.ok) return [];
-  return res.data.content.map((r) => ({ value: String(r.id), label: def.label(r) }));
+  const rows = Array.isArray(res.data) ? res.data : res.data.content;
+  return rows.map((r) => ({ value: String(r.id), label: def.label(r) }));
 }
 
 export function changeLeaseStatus(id: string | number, status: string): Promise<ApiResult<RecordData>> {

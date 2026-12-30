@@ -17,6 +17,7 @@ export default async function NewRecordPage({ params }: { params: Promise<{ reso
   if (def.key === "leases" && user?.agentId) initial.agentId = String(user.agentId);
   if (def.key === "properties") initial.status = "AVAILABLE";
   if (def.key === "properties") { initial.bedrooms = "0"; initial.bathrooms = "0"; }
+  if (def.key === "users") initial.enabled = "true";
   return (
     <>
       <PageHeader title={`New ${def.singular.toLowerCase()}`} />

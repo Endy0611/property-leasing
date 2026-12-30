@@ -12,6 +12,8 @@ export function renderCell(col: ColumnDef, record: RecordData) {
     case "month": return formatMonth(v);
     case "money": return formatMoney(v);
     case "badge": return <Badge value={String(v)} />;
+    case "list": return Array.isArray(v) ? v.map((x) => <Badge key={String(x)} value={String(x)} />) : String(v);
+    case "yesno": return v === true ? "Yes" : "No";
     default: return String(v);
   }
 }
