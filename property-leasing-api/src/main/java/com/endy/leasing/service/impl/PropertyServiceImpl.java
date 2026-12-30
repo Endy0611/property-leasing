@@ -9,11 +9,16 @@ import com.endy.leasing.model.dto.response.PropertyResponse;
 import com.endy.leasing.model.entity.Owner;
 import com.endy.leasing.model.entity.Property;
 import com.endy.leasing.model.entity.PropertyType;
+import com.endy.leasing.repository.LeaseRepository;
 import com.endy.leasing.repository.OwnerRepository;
 import com.endy.leasing.repository.PropertyRepository;
 import com.endy.leasing.repository.PropertyTypeRepository;
 import com.endy.leasing.service.PropertyService;
 import lombok.RequiredArgsConstructor;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -28,6 +33,7 @@ public class PropertyServiceImpl implements PropertyService {
     private final PropertyRepository repository;
     private final PropertyTypeRepository typeRepository;
     private final OwnerRepository ownerRepository;
+    private final LeaseRepository leaseRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -35,13 +41,15 @@ public class PropertyServiceImpl implements PropertyService {
         String term = q == null || q.isBlank() ? null : q.trim();
         String st = status == null || status.isBlank() ? null : status.trim().toUpperCase();
         // LEASED is derived, so it is not a stored value to filter on here.
-        return PageResponse.from(repository.search(term, st, propertyTypeId == null ? 0L : propertyTypeId, ownerId == null ? 0L : ownerId, pageable), this::toResponse);
+        var page = repository.search(term, st, propertyTypeId == null ? 0L : propertyTypeId, ownerId == null ? 0L : ownerId, pageable);
+        Set<Long> leased = leasedAmong(page.getContent().stream().map(Property::getId).toList());
+        return PageResponse.from(page, p -> toResponse(p, leased.contains(p.getId())));
     }
 
     @Override
     @Transactional(readOnly = true)
     public PropertyResponse get(Long id) {
-        return toResponse(find(id));
+        return toResponse(find(id), isLeased(id));
     }
 
     @Override
@@ -53,7 +61,8 @@ public class PropertyServiceImpl implements PropertyService {
         }
         Property property = new Property();
         apply(property, request);
-        return toResponse(reload(repository.saveAndFlush(property).getId()));
+        Long newId = repository.saveAndFlush(property).getId();
+        return toResponse(find(newId), false);
     }
 
     @Override
@@ -66,7 +75,7 @@ public class PropertyServiceImpl implements PropertyService {
         }
         apply(property, request);
         repository.saveAndFlush(property);
-        return toResponse(reload(id));
+        return toResponse(find(id), isLeased(id));
     }
 
     @Override
@@ -83,10 +92,6 @@ public class PropertyServiceImpl implements PropertyService {
 
     private Property find(Long id) {
         return repository.findDetailedById(id).orElseThrow(() -> NotFoundException.of(RESOURCE, id));
-    }
-
-    private Property reload(Long id) {
-        return find(id);
     }
 
     private void apply(Property p, PropertyRequest r) {
@@ -106,15 +111,18 @@ public class PropertyServiceImpl implements PropertyService {
         p.setOwner(owner);
     }
 
-    private PropertyResponse toResponse(Property p) {
-        return new PropertyResponse(p.getId(), p.getCode(), p.getTitle(), p.getAddress(), p.getCity(),
-                p.getBedrooms(), p.getBathrooms(), p.getAreaSqm(), p.getStatus(), effectiveStatus(p),
-                p.getPropertyType().getId(), p.getPropertyType().getName(), p.getOwner().getId(), p.getOwner().getFullName(),
-                p.getCreatedAt(), p.getUpdatedAt());
+    private Set<Long> leasedAmong(List<Long> ids) {
+        return ids.isEmpty() ? Set.of() : new HashSet<>(leaseRepository.leasedPropertyIds(ids, LocalDate.now()));
     }
 
-    /** BR-9. Until the lease table exists (C-016) this is the stored status. */
-    private String effectiveStatus(Property p) {
-        return p.getStatus();
+    private boolean isLeased(Long id) {
+        return !leasedAmong(List.of(id)).isEmpty();
+    }
+
+    private PropertyResponse toResponse(Property p, boolean leased) {
+        return new PropertyResponse(p.getId(), p.getCode(), p.getTitle(), p.getAddress(), p.getCity(),
+                p.getBedrooms(), p.getBathrooms(), p.getAreaSqm(), p.getStatus(), leased ? Property.LEASED : p.getStatus(),
+                p.getPropertyType().getId(), p.getPropertyType().getName(), p.getOwner().getId(), p.getOwner().getFullName(),
+                p.getCreatedAt(), p.getUpdatedAt());
     }
 }

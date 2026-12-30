@@ -46,6 +46,13 @@ public abstract class AbstractApiTest extends AbstractIntegrationTest {
         return "Bearer " + jwtService.issue(user.getId(), user.getEmail());
     }
 
+    /** An AGENT user linked to the given agent row (record scope). */
+    protected String bearerForAgent(long agentId) {
+        AppUser u = createUser("AGENT");
+        u.setAgentId(agentId);
+        return bearer(users.save(u));
+    }
+
     protected String bearerFor(String role) {
         return bearer(createUser(role));
     }
