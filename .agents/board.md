@@ -1,0 +1,39 @@
+# Board
+
+Card format: `.claude/templates/card.md`. Only the main session edits this file. At most 3 cards in Doing. Autonomous run: owner pre-approved all cards; branch `feat/property-leasing`, one commit per card, never push.
+
+Ports (other projects use 5432/8080/3000 on this machine): Postgres 5433, API 8081, web 3001.
+
+## Doing
+(none)
+
+## Ready (in order)
+- C-003 Frontend scaffold with the folder structure (P0, frontend-developer)
+- C-004 Data dictionary + assumptions (P1) -> `docs/01-data-dictionary.md`
+- C-005 ER diagram (P1) -> `docs/02-er-diagram.md`
+- C-006 Relational model (P2) -> `docs/03-relational-model.md`
+- C-007 Class diagram (P2) -> `docs/04-class-diagram.md`
+- C-008 API foundation: ApiResponse/PageResponse, error handler, exceptions, Testcontainers base, V1 extension (P3)
+- C-009 Auth schema (app_user, role, permission, user_role, role_permission) + entities + seed of roles/permissions + dev users (P3)
+- C-010 Security: JWT login, method security, CORS, 401/403 bodies, tests (P3)
+- C-011 property-type API+tests (P4) then web (P5)
+- C-012 owner, C-013 agent, C-014 tenant, C-015 property, C-016 lease (overlap, status moves, agent scope), C-017 payment
+- C-018 users/roles/permissions admin API + UI
+- C-019 Login, route guard, dashboard shell (P5) - done before first resource UI
+- C-020 Seed data with edge cases (dev-only folder) (P6)
+- C-021 Docker full stack (api + web Dockerfiles, compose profile `full`) + `scripts/run-all.sh` (P6)
+- C-022 Test report, README, `docs/setup.sql`, final review (P6)
+
+## Review
+(none)
+
+## Done
+
+### C-001 Backend scaffold (DONE)
+Spring Boot 4.2.1, JDK 25 via Gradle toolchain (foojay; machine has JDK 21 only), Gradle 9.9.1 wrapper, profiles dev/prod, springdoc 3.3.1. `./gradlew build -q` ok; bootRun on dev: `/swagger-ui.html` 302 to UI, `/v3/api-docs` 200.
+
+### C-002 Docker Compose database + env example (DONE)
+`docker-compose.yml`: postgres:17-alpine on 127.0.0.1:5433, healthcheck, named volume; pgAdmin under profile `tools`. `.env.example`, `.gitignore`. Postgres healthy, API connected.
+
+## Later
+- Nothing parked.

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "claude-sonnet-5-5",
+  "effortLevel": "medium",
+  "autoCompactWindow": 200000,
+  "bashOutputMaxChars": 12000,
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
+  "env": {
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew test *)",
+      "Bash(./gradlew build *)",
+      "Bash(./gradlew check *)",
+      "Bash(./gradlew compileJava *)",
+      "PowerShell(.\\gradlew.bat test *)",
+      "PowerShell(.\\gradlew.bat build *)",
+      "PowerShell(.\\gradlew.bat check *)",
+      "PowerShell(.\\gradlew.bat compileJava *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "PowerShell(git show *)",
+      "Bash(npm run lint *)",
+      "Bash(npm run test *)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run build *)",
+      "Bash(pnpm lint *)",
+      "Bash(pnpm test *)",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm build *)",
+      "PowerShell(npm run lint *)",
+      "PowerShell(npm run test *)",
+      "PowerShell(npm run typecheck *)",
+      "PowerShell(npm run build *)",
+      "PowerShell(pnpm lint *)",
+      "PowerShell(pnpm test *)",
+      "PowerShell(pnpm typecheck *)",
+      "PowerShell(pnpm build *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.local)",
+      "Read(.env.*.local)",
+      "Read(.env.dev)",
+      "Read(.env.prod)",
+      "Read(.env.production)",
+      "Read(*.pem)",
+      "Read(*.p12)",
+      "Read(*.jks)",
+      "Read(*.keystore)",
+      "Read(package-lock.json)",
+      "Read(pnpm-lock.yaml)",
+      "Read(yarn.lock)",
+      "Read(gradle.lockfile)",
+      "Read(*.min.js)",
+      "Read(*.map)",
+      "Read(*.tsbuildinfo)",
+      "Read(.next/**)",
+      "Read(.gradle/**)",
+      "Read(node_modules/**)",
+      "Read(property-leasing-api/build/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start-status.mjs"],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-files.mjs"],
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/block-dangerous-commands.mjs"],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
