@@ -1,6 +1,8 @@
+import { ArrowUpDown, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Alert, EmptyState, buttonClass } from "@/components/ui/controls";
+import { Alert, EmptyState, buttonClass, inputClass } from "@/components/ui/controls";
+import { NoticeToast } from "@/components/shared/NoticeToast";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Pagination } from "@/components/shared/Pagination";
 import { ResourceTable } from "@/components/features/resource/ResourceTable";
@@ -31,26 +33,33 @@ export default async function ResourceListPage({ params, searchParams }: { param
 
   return (
     <>
-      <PageHeader title={def.plural} actions={canCreate ? <Link href={`/${def.key}/new`} className={buttonClass()}>New {def.singular.toLowerCase()}</Link> : null} />
-      {notice && <div className="mb-4"><Alert tone="success">{notice}</Alert></div>}
-      <form method="get" role="search" className="mb-4 flex flex-wrap gap-2">
+      <PageHeader title={def.plural} subtitle={res.ok ? `${res.data.totalElements} ${res.data.totalElements === 1 ? "record" : "records"}` : undefined}
+        actions={canCreate ? <Link href={`/${def.key}/new`} className={buttonClass("accent")}><Plus aria-hidden /> New {def.singular.toLowerCase()}</Link> : null} />
+      {notice && <NoticeToast message={notice} />}
+      <form method="get" role="search" className="mb-5 flex flex-wrap gap-3 rounded-card border border-line bg-white p-3 shadow-card">
         <label htmlFor="q" className="sr-only">Search</label>
-        <input id="q" name="q" type="search" defaultValue={q} placeholder={def.searchHint} className="min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm" />
+        <div className="relative min-w-0 flex-1 basis-56">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+          <input id="q" name="q" type="search" defaultValue={q} placeholder={def.searchHint} className={`${inputClass} pl-10`} />
+        </div>
         <label htmlFor="sort" className="sr-only">Sort by</label>
-        <select id="sort" name="sort" defaultValue={sort} className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm">
+        <div className="relative">
+          <ArrowUpDown className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+        <select id="sort" name="sort" defaultValue={sort} className={`${inputClass} pl-10`}>
           <option value="">Default order</option>
           {def.sorts.flatMap((s) => [
             <option key={s.value} value={s.value}>{s.label} (A-Z)</option>,
             <option key={`${s.value}-d`} value={`${s.value},desc`}>{s.label} (Z-A)</option>,
           ])}
         </select>
-        <button type="submit" className={buttonClass("secondary")}>Search</button>
+        </div>
+        <button type="submit" className={buttonClass("primary")}><Search aria-hidden /> Search</button>
       </form>
       {!res.ok ? (
         <Alert tone="error">{res.status === 403 ? "You do not have permission to view this list." : res.message}</Alert>
       ) : res.data.content.length === 0 ? (
         <EmptyState title={q ? `No ${def.plural.toLowerCase()} match "${q}"` : `No ${def.plural.toLowerCase()} yet`}>
-          {canCreate && !q && <Link href={`/${def.key}/new`} className="text-blue-700 hover:underline">Create the first {def.singular.toLowerCase()}</Link>}
+          {canCreate && !q && <Link href={`/${def.key}/new`} className="font-medium text-brand-700 hover:underline">Create the first {def.singular.toLowerCase()}</Link>}
         </EmptyState>
       ) : (
         <>

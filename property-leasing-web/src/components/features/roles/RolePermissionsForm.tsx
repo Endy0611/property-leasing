@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader2, Save } from "lucide-react";
 import { useActionState } from "react";
 import { saveRolePermissionsAction } from "@/action/roles";
 import { Alert, Button } from "@/components/ui/controls";
@@ -26,25 +27,25 @@ export function RolePermissionsForm({ roleId, roleName, permissions, granted, re
   return (
     <form action={action} className="space-y-4">
       {state.message && <Alert tone={state.ok ? "success" : "error"}>{state.message}</Alert>}
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-        <table className="min-w-full divide-y divide-slate-200 text-sm">
+      <div className="overflow-x-auto rounded-card border border-line bg-white shadow-card">
+        <table className="min-w-full text-sm">
           <caption className="sr-only">Permissions of the {roleName} role</caption>
-          <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-600">
-            <tr>
-              <th scope="col" className="px-4 py-3 font-medium">Resource</th>
-              {actions.map((a) => <th key={a} scope="col" className="px-4 py-3 text-center font-medium">{a}</th>)}
+          <thead>
+            <tr className="border-b border-line bg-brand-50/60 text-left text-xs font-semibold uppercase tracking-wider text-brand-800">
+              <th scope="col" className="px-5 py-3.5">Resource</th>
+              {actions.map((a) => <th key={a} scope="col" className="px-4 py-3.5 text-center">{a}</th>)}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-line">
             {resources.map((r) => (
-              <tr key={r}>
-                <th scope="row" className="px-4 py-2 text-left font-medium">{r}</th>
+              <tr key={r} className="transition-colors hover:bg-brand-50/50">
+                <th scope="row" className="px-5 py-3 text-left font-medium text-ink">{r}</th>
                 {actions.map((a) => {
                   const p = byKey.get(`${r}:${a}`);
                   return (
-                    <td key={a} className="px-4 py-2 text-center">
+                    <td key={a} className="px-4 py-3 text-center">
                       {p ? (
-                        <input type="checkbox" name="permissionIds" value={p.id} defaultChecked={grantedSet.has(p.id)}
+                        <input type="checkbox" className="size-4 cursor-pointer rounded accent-brand-700 disabled:cursor-not-allowed" name="permissionIds" value={p.id} defaultChecked={grantedSet.has(p.id)}
                           disabled={readOnly || pending} aria-label={`${roleName} ${p.code}`} />
                       ) : <span className="text-slate-300" aria-hidden>-</span>}
                     </td>
@@ -56,9 +57,9 @@ export function RolePermissionsForm({ roleId, roleName, permissions, granted, re
         </table>
       </div>
       {readOnly ? (
-        <p className="text-sm text-slate-600">The permissions of this role cannot be changed.</p>
+        <p className="text-sm text-ink-muted">The permissions of this role cannot be changed.</p>
       ) : (
-        <Button type="submit" disabled={pending}>{pending ? "Saving..." : "Save permissions"}</Button>
+        <Button type="submit" disabled={pending}>{pending ? <><Loader2 className="animate-spin" aria-hidden /> Saving...</> : <><Save aria-hidden /> Save permissions</>}</Button>
       )}
     </form>
   );

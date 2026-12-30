@@ -43,7 +43,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
 
 function Brand({ collapsed }: { collapsed: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3 px-5 py-5">
+    <Link href="/" className="flex items-center gap-3 px-5 py-4">
       <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-950/40">
         <Building2 className="size-5" aria-hidden />
         <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full border-2 border-brand-900 bg-accent-500" aria-hidden />
@@ -61,7 +61,7 @@ function Brand({ collapsed }: { collapsed: boolean }) {
 function NavLinks({ items, collapsed, pathname, onNavigate }: { items: NavItem[]; collapsed: boolean; pathname: string; onNavigate?: () => void }) {
   const byHref = new Map(items.map((i) => [i.href, i]));
   return (
-    <nav aria-label="Main" className="flex-1 space-y-6 overflow-y-auto px-3 py-2">
+    <nav aria-label="Main" className="flex-1 space-y-4 overflow-y-auto px-3 py-2">
       {GROUPS.map((g) => {
         const group = g.hrefs.map((h) => byHref.get(h)).filter((i): i is NavItem => !!i);
         if (group.length === 0) return null;
@@ -75,7 +75,7 @@ function NavLinks({ items, collapsed, pathname, onNavigate }: { items: NavItem[]
                 const link = (
                   <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200",
+                      "group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-200",
                       collapsed && "justify-center",
                       active ? "text-white" : "text-brand-100/80 hover:bg-white/5 hover:text-white",
                     )}>

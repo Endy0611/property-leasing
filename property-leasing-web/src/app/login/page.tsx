@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <main className="grid min-h-screen flex-1 lg:grid-cols-2">
       <section className="relative hidden overflow-hidden bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="absolute -left-24 -top-24 size-96 animate-float rounded-full bg-brand-500/30 blur-3xl" aria-hidden />
-        <div className="absolute -bottom-32 right-0 size-[28rem] animate-float rounded-full bg-accent-500/25 blur-3xl [animation-delay:-3s]" aria-hidden />
+        <div className="absolute -bottom-32 right-0 size-[28rem] animate-float rounded-full bg-accent-500/15 blur-3xl [animation-delay:-3s]" aria-hidden />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.07)_1px,transparent_0)] [background-size:28px_28px]" aria-hidden />
         <div className="relative flex animate-fade-in items-center gap-3">
           <span className="relative flex size-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20 backdrop-blur">

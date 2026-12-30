@@ -74,3 +74,6 @@ docs/05-test-report.md, README, setup.sql, assumptions; 113 backend tests pass; 
 
 ## Later
 - Nothing parked.
+
+### C-023 Web UI redesign (DONE)
+Web only, no API change. Blue/orange/white design tokens in `globals.css`, one type and spacing scale, shared `Card`, `Button` (cva), `Badge`, `Alert`, `Skeleton`. Collapsible shadcn-style sidebar with grouped icons, top bar with breadcrumb and user menu, mobile drawer (`AppShell`). Split-screen animated login. Dashboard with counting KPI cards, rent bar chart, lease status donut, recent payments and leases ending next (computed from the list endpoints, first 100 records). Restyled tables, forms, detail pages, roles page, delete confirm dialog, toast, loading and error states. New deps: lucide-react, motion, recharts, class-variance-authority, clsx, tailwind-merge, radix (slot, dialog, tooltip, dropdown-menu). Checks: lint, tsc, build, smoke of all pages as admin and agent.

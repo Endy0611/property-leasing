@@ -20,7 +20,7 @@ export default async function NewRecordPage({ params }: { params: Promise<{ reso
   if (def.key === "users") initial.enabled = "true";
   return (
     <>
-      <PageHeader title={`New ${def.singular.toLowerCase()}`} />
+      <PageHeader title={`New ${def.singular.toLowerCase()}`} subtitle="Fill in the fields below. Fields marked * are required." />
       <ResourceForm resource={def.key} id={null} fields={def.fields} initial={initial} lookups={lookups} />
     </>
   );

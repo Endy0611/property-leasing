@@ -19,3 +19,4 @@ One line each: `- <trap> -> <what to do>`. Keep it under 40 lines. Merge or dele
 - Git Bash turns a leading `/path` argument into `C:/Program Files/Git/path` -> `export MSYS_NO_PATHCONV=1` before passing URL paths to scripts.
 - Docker Desktop is not started after a reboot (`docker` fails on the npipe) -> start it from `%LOCALAPPDATA%\Programs\DockerDesktop` and wait for `docker info`.
 - `docker compose --profile full down` also removes the postgres container (volume stays) -> run `docker compose up -d postgres` again afterwards.
+- Dashboard totals use the first 100 records of each list (API page cap) -> add a summary endpoint if the data grows past 100 rows.

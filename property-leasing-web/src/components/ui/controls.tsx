@@ -53,11 +53,11 @@ const dots: Record<string, string> = {
   TERMINATED: "bg-red-500", CANCELLED: "bg-red-500", EXPIRED: "bg-slate-400", DRAFT: "bg-slate-400",
 };
 
-export function Badge({ value }: { value: string }) {
+export function Badge({ value, label }: { value: string; label?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset", tones[value] ?? "bg-slate-50 text-slate-700 ring-slate-200")}>
       {dots[value] && <span className={cn("size-1.5 rounded-full", dots[value])} aria-hidden />}
-      {titleCase(value)}
+      {label ?? titleCase(value)}
     </span>
   );
 }

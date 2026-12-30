@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { Alert, buttonClass } from "@/components/ui/controls";
+import { ArrowLeft } from "lucide-react";
+import { Alert, Badge, Card, CardTitle, buttonClass } from "@/components/ui/controls";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DeleteButton } from "@/components/features/resource/DeleteButton";
 import { LeaseStatusActions } from "@/components/features/resource/LeaseStatusActions";
@@ -35,26 +36,32 @@ export default async function RecordPage({ params }: { params: Promise<{ resourc
 
   return (
     <>
-      <PageHeader title={`${def.singular}: ${def.label(record)}`} actions={<Link href={`/${def.key}`} className={buttonClass("secondary")}>Back to list</Link>} />
+      <PageHeader title={`${def.singular}: ${def.label(record)}`} subtitle={`Record #${record.id}`}
+        actions={<><Link href={`/${def.key}`} className={buttonClass("secondary")}><ArrowLeft aria-hidden /> Back to list</Link></>} />
       <div className="space-y-6">
         {def.extra && (
-          <dl className="grid max-w-2xl gap-4 rounded-lg border border-slate-200 bg-white p-5 sm:grid-cols-3">
-            {def.extra.map((c) => (
-              <div key={c.key}>
-                <dt className="text-xs uppercase tracking-wide text-slate-500">{c.label}</dt>
-                <dd className="mt-1 text-sm font-medium">{renderCell(c, record)}</dd>
+          <dl className="grid max-w-3xl gap-4 sm:grid-cols-3">
+            {def.extra.map((c, i) => (
+              <div key={c.key} className="animate-fade-up rounded-card border border-line bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-pop" style={{ animationDelay: `${i * 80}ms` }}>
+                <dt className="text-xs font-medium uppercase tracking-wider text-ink-muted">{c.label}</dt>
+                <dd className="mt-2 text-lg font-semibold text-ink">{renderCell(c, record)}</dd>
               </div>
             ))}
           </dl>
         )}
         {def.key === "leases" && canUpdate && (
-          <section aria-labelledby="status-h" className="max-w-2xl space-y-2">
-            <h2 id="status-h" className="text-sm font-semibold">Lease status</h2>
+          <Card className="max-w-3xl" aria-labelledby="status-h">
+            <CardTitle title="Lease status" hint="Move the lease through its life cycle" action={<Badge value={String(record.status)} />} />
             <LeaseStatusActions id={record.id} status={String(record.status)} />
-          </section>
+          </Card>
         )}
         <ResourceForm resource={def.key} id={id} fields={def.fields} initial={initial} lookups={lookups} readOnly={!canUpdate} />
-        {canDelete && <DeleteButton resource={def.key} id={record.id} label={def.singular} />}
+        {canDelete && (
+          <Card className="max-w-3xl border-red-100">
+            <CardTitle title="Danger zone" hint="Deleting removes this record for good." />
+            <DeleteButton resource={def.key} id={record.id} label={def.singular} />
+          </Card>
+        )}
       </div>
     </>
   );
