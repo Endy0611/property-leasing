@@ -179,3 +179,5 @@ A card is done when its checks ran and passed, no test was skipped or loosened, 
 3. One owner per property (assumed) or co-owners.
 4. Currency: USD only (assumed) or USD and KHR.
 5. UI kit beyond Tailwind (shadcn/ui or none).
+
+**Resolved (autonomous run, see `docs/01-data-dictionary.md` section 5):** 1 Java 25 + Spring Boot 4.2.1. 2 Roles and 40 permissions as in the dictionary. 3 One owner per property. 4 USD only. 5 Tailwind only.
