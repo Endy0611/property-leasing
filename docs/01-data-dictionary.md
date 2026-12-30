@@ -193,3 +193,6 @@ The admin screen edits `user_role` and `role_permission`, so nothing is hard-cod
 - A-14 Login tokens are JWT access tokens that live 60 minutes. There is no refresh token and no self-registration; admins create users.
 - A-15 Passwords are BCrypt hashes. Dev seed users exist only in the `dev` profile. Nothing is seeded with a default password in `prod`.
 - A-16 Lists are always paged (`page` from 0, `size` default 10, max 100).
+- A-17 The four roles are fixed (not created or deleted in the app). The ADMIN permissions cannot change. Other roles can have permissions changed in the Roles screen, effective at once.
+- A-18 The user screen assigns one role per user. The API accepts a set of roles. A user with the AGENT role must be linked to an agent no other user uses; users with other roles must not be linked.
+- A-19 The last enabled ADMIN cannot be disabled, deleted or lose the ADMIN role, and nobody can disable, delete or demote themselves.

@@ -9,5 +9,5 @@ export async function saveRolePermissionsAction(roleId: number, _prev: ActionSta
   const res = await setRolePermissions(roleId, ids);
   if (!res.ok) return { message: res.message };
   revalidatePath("/roles");
-  return { ok: true, message: "Permissions saved. Users get them the next time they sign in." };
+  return { ok: true, message: "Permissions saved." };
 }

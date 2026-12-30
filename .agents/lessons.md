@@ -14,3 +14,8 @@ One line each: `- <trap> -> <what to do>`. Keep it under 40 lines. Merge or dele
 - Traycer browser `repl` can hang after navigation -> wrap in `Promise.race` with a timeout, verify via server logs or curl
 - Docker Desktop lives at %LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe (not Program Files) -> start it from there
 - A null Long parameter in a JPQL `is null` test binds as bytea in PostgreSQL (500) -> pass 0 as 'no filter' (ids start at 1) or use a Specification
+- Test field initializer like `private final String t = bearerFor("ADMIN")` runs before Spring injects beans (NPE) -> use a `@BeforeEach` that sets the token.
+- Null `Long`/`Boolean` JPQL params bind as bytea on PostgreSQL -> use a sentinel (`0L`, or an int 0/1/2) in the query instead of `:p is null`.
+- Git Bash turns a leading `/path` argument into `C:/Program Files/Git/path` -> `export MSYS_NO_PATHCONV=1` before passing URL paths to scripts.
+- Docker Desktop is not started after a reboot (`docker` fails on the npipe) -> start it from `%LOCALAPPDATA%\Programs\DockerDesktop` and wait for `docker info`.
+- `docker compose --profile full down` also removes the postgres container (volume stays) -> run `docker compose up -d postgres` again afterwards.
