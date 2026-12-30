@@ -44,14 +44,13 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
 function Brand({ collapsed }: { collapsed: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3 px-5 py-4">
-      <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-950/40">
+      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white">
         <Building2 className="size-5" aria-hidden />
-        <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full border-2 border-brand-900 bg-accent-500" aria-hidden />
       </span>
       {!collapsed && (
         <span className="leading-tight">
-          <span className="block text-base font-semibold text-white">Leasing</span>
-          <span className="block text-xs text-brand-200">Property management</span>
+          <span className="block text-sm font-semibold text-ink">Leasing</span>
+          <span className="block text-xs text-ink-muted">Property management</span>
         </span>
       )}
     </Link>
@@ -67,7 +66,7 @@ function NavLinks({ items, collapsed, pathname, onNavigate }: { items: NavItem[]
         if (group.length === 0) return null;
         return (
           <div key={g.title}>
-            {!collapsed && <p className="mb-2 px-3 text-xs font-medium uppercase tracking-wider text-brand-300/70">{g.title}</p>}
+            {!collapsed && <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{g.title}</p>}
             <ul className="space-y-1">
               {group.map((item) => {
                 const active = isActive(pathname, item.href);
@@ -75,17 +74,17 @@ function NavLinks({ items, collapsed, pathname, onNavigate }: { items: NavItem[]
                 const link = (
                   <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200",
+                      "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200",
                       collapsed && "justify-center",
-                      active ? "text-white" : "text-brand-100/80 hover:translate-x-1 hover:bg-white/10 hover:text-white",
+                      active ? "text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-ink",
                     )}>
                     {active && (
-                      <motion.span layoutId={collapsed ? "nav-pill-c" : "nav-pill"} className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-white/10"
+                      <motion.span layoutId={collapsed ? "nav-pill-c" : "nav-pill"} className="absolute inset-0 rounded-lg bg-brand-50"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}>
-                        <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-accent-500" />
+                        <span className="absolute -left-3 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand-600" />
                       </motion.span>
                     )}
-                    <Icon className={cn("relative size-5 shrink-0 transition-transform duration-200 group-hover:scale-110", active && "text-accent-400")} aria-hidden />
+                    <Icon className={cn("relative size-[18px] shrink-0 text-slate-400 transition-colors duration-200 group-hover:text-slate-600", active && "text-brand-600 group-hover:text-brand-600")} aria-hidden />
                     {!collapsed && <span className="relative truncate">{item.label}</span>}
                   </Link>
                 );
@@ -95,7 +94,7 @@ function NavLinks({ items, collapsed, pathname, onNavigate }: { items: NavItem[]
                       <Tooltip.Root>
                         <Tooltip.Trigger asChild>{link}</Tooltip.Trigger>
                         <Tooltip.Portal>
-                          <Tooltip.Content side="right" sideOffset={10} className="z-50 animate-pop rounded-lg bg-brand-950 px-3 py-1.5 text-xs font-medium text-white shadow-pop">
+                          <Tooltip.Content side="right" sideOffset={10} className="z-50 animate-pop rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white shadow-pop">
                             {item.label}
                           </Tooltip.Content>
                         </Tooltip.Portal>
@@ -128,8 +127,8 @@ function UserMenu({ userName, roles, logout }: { userName: string; roles: string
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button type="button" aria-label="Account menu" className="flex items-center gap-3 rounded-xl p-1.5 pr-3 transition hover:bg-brand-50">
-          <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 text-sm font-semibold text-white shadow-sm">{initials(userName)}</span>
+        <button type="button" aria-label="Account menu" className="flex items-center gap-3 rounded-lg p-1.5 pr-3 transition hover:bg-slate-100">
+          <span className="flex size-9 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700">{initials(userName)}</span>
           <span className="hidden text-left leading-tight sm:block">
             <span className="block text-sm font-medium text-ink">{userName}</span>
             <span className="block text-xs text-ink-muted">{roles.join(", ")}</span>
@@ -168,13 +167,13 @@ export function AppShell({ items, userName, roles, logout, children }: { items: 
         initial={false}
         animate={{ width: collapsed ? 84 : 272 }}
         transition={{ type: "spring", stiffness: 300, damping: 32 }}
-        className="fixed inset-y-0 left-0 z-30 hidden flex-col overflow-hidden bg-gradient-to-b from-brand-900 via-brand-900 to-brand-950 lg:flex"
+        className="fixed inset-y-0 left-0 z-30 hidden flex-col overflow-hidden border-r border-line bg-white lg:flex"
       >
         <Brand collapsed={collapsed} />
         <NavLinks items={items} collapsed={collapsed} pathname={pathname} />
-        <div className="border-t border-white/10 p-3">
+        <div className="border-t border-line p-3">
           <button type="button" onClick={() => setCollapsed((c) => !c)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-brand-100/80 transition hover:bg-white/5 hover:text-white", collapsed && "justify-center")}>
+            className={cn("flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-ink", collapsed && "justify-center")}>
             <ChevronsLeft className={cn("size-5 transition-transform duration-300", collapsed && "rotate-180")} aria-hidden />
             {!collapsed && "Collapse"}
           </button>
@@ -184,12 +183,12 @@ export function AppShell({ items, userName, roles, logout, children }: { items: 
       <AnimatePresence>
         {open && (
           <>
-            <motion.div key="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-brand-950/50 backdrop-blur-sm lg:hidden" />
+            <motion.div key="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden" />
             <motion.aside key="drawer" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-gradient-to-b from-brand-900 to-brand-950 lg:hidden">
+              className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-white shadow-pop lg:hidden">
               <div className="flex items-center justify-between pr-4">
                 <Brand collapsed={false} />
-                <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="rounded-lg p-2 text-brand-100 hover:bg-white/10"><X className="size-5" /></button>
+                <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="rounded-lg p-2 text-ink-muted hover:bg-slate-100"><X className="size-5" /></button>
               </div>
               <NavLinks items={items} collapsed={false} pathname={pathname} onNavigate={() => setOpen(false)} />
             </motion.aside>
@@ -198,9 +197,9 @@ export function AppShell({ items, userName, roles, logout, children }: { items: 
       </AnimatePresence>
 
       <div className={cn("flex min-h-screen flex-col transition-[padding] duration-300", collapsed ? "lg:pl-[84px]" : "lg:pl-[272px]")}>
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-line bg-white/80 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-line bg-white/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="rounded-xl p-2 text-ink-muted transition hover:bg-brand-50 hover:text-brand-800 lg:hidden">
+            <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="rounded-lg p-2 text-ink-muted transition hover:bg-slate-100 hover:text-ink lg:hidden">
               <Menu className="size-5" />
             </button>
             <nav aria-label="Breadcrumb" className="min-w-0">

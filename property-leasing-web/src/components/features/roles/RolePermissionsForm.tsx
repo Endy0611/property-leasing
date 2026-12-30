@@ -31,14 +31,14 @@ export function RolePermissionsForm({ roleId, roleName, permissions, granted, re
         <table className="min-w-full text-sm">
           <caption className="sr-only">Permissions of the {roleName} role</caption>
           <thead>
-            <tr className="border-b border-line bg-brand-50/60 text-left text-xs font-semibold uppercase tracking-wider text-brand-800">
+            <tr className="border-b border-line bg-slate-50 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <th scope="col" className="px-5 py-3.5">Resource</th>
               {actions.map((a) => <th key={a} scope="col" className="px-4 py-3.5 text-center">{a}</th>)}
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {resources.map((r) => (
-              <tr key={r} className="transition-colors hover:bg-brand-50/50">
+              <tr key={r} className="transition-colors hover:bg-slate-50">
                 <th scope="row" className="px-5 py-3 text-left font-medium text-ink">{r}</th>
                 {actions.map((a) => {
                   const p = byKey.get(`${r}:${a}`);

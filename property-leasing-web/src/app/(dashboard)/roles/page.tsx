@@ -23,7 +23,7 @@ export default async function RolesPage({ searchParams }: { searchParams: Promis
       <nav aria-label="Roles" className="mb-5 flex flex-wrap gap-3">
         {roles.data.map((r) => (
           <Link key={r.id} href={`/roles?role=${r.id}`} aria-current={r.id === role?.id ? "page" : undefined}
-            className={`rounded-xl border px-4 py-2.5 text-sm transition-all duration-200 hover:-translate-y-0.5 ${r.id === role?.id ? "border-brand-700 bg-brand-700 font-medium text-white shadow-pop" : "border-line bg-white text-ink hover:border-brand-300 hover:bg-brand-50"}`}>
+            className={`rounded-lg border px-4 py-2 text-sm transition-all duration-200 ${r.id === role?.id ? "border-brand-700 bg-brand-700 font-medium text-white shadow-pop" : "border-line bg-white text-ink hover:border-brand-300 hover:bg-brand-50"}`}>
             {r.name} <span className={r.id === role?.id ? "text-brand-100" : "text-ink-muted"}>({r.userCount} {r.userCount === 1 ? "user" : "users"})</span>
           </Link>
         ))}

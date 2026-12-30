@@ -29,14 +29,14 @@
   --color-accent-600: #ea580c;
   --color-accent-700: #c2410c;
 
-  --color-canvas: #f5f8fe;
-  --color-ink: #0f172a;
-  --color-ink-muted: #64748b;
-  --color-line: #e2e8f0;
+  --color-canvas: #f6f7f9;
+  --color-ink: #111827;
+  --color-ink-muted: #6b7280;
+  --color-line: #e7e9ee;
 
-  --radius-card: 1rem;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(30 64 175 / 0.08);
-  --shadow-pop: 0 12px 32px -8px rgb(30 64 175 / 0.25);
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-pop: 0 8px 24px -10px rgb(16 24 40 / 0.18), 0 2px 6px -2px rgb(16 24 40 / 0.06);
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.4s ease-out both;

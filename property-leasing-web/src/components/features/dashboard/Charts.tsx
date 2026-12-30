@@ -14,16 +14,16 @@ export function RentChart({ data }: { data: MonthPoint[] }) {
         <BarChart data={data} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
           <defs>
             <linearGradient id="rentBar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="100%" stopColor="#1d4ed8" />
+              <stop offset="0%" stopColor="#60a5fa" />
+              <stop offset="100%" stopColor="#2563eb" />
             </linearGradient>
           </defs>
-          <CartesianGrid vertical={false} stroke="#e2e8f0" strokeDasharray="4 4" />
+          <CartesianGrid vertical={false} stroke="#eef0f3" />
           <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#64748b" }} />
           <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#64748b" }} tickFormatter={(v: number) => (v >= 1000 ? `${v / 1000}k` : String(v))} />
-          <Tooltip cursor={{ fill: "#eff6ff" }} formatter={(v) => [money(Number(v)), "Collected"]}
-            contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", boxShadow: "0 12px 32px -8px rgb(30 64 175 / 0.25)", fontSize: 12 }} />
-          <Bar dataKey="total" fill="url(#rentBar)" radius={[8, 8, 0, 0]} maxBarSize={44} animationDuration={900} />
+          <Tooltip cursor={{ fill: "#f3f4f6" }} formatter={(v) => [money(Number(v)), "Collected"]}
+            contentStyle={{ borderRadius: 10, border: "1px solid #e7e9ee", boxShadow: "0 8px 24px -10px rgb(16 24 40 / 0.18)", fontSize: 12 }} />
+          <Bar dataKey="total" fill="url(#rentBar)" radius={[6, 6, 0, 0]} maxBarSize={36} animationDuration={900} />
         </BarChart>
       </ResponsiveContainer>
     </div>

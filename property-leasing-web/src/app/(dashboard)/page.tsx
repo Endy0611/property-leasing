@@ -12,7 +12,7 @@ import type { RecordData } from "@/types/api";
 
 const DAY = 86_400_000;
 const nowMs = () => Date.now();
-const STATUS_COLORS: Record<string, string> = { ACTIVE: "#1d4ed8", DRAFT: "#93c5fd", EXPIRED: "#cbd5e1", TERMINATED: "#f97316", CANCELLED: "#fdba74" };
+const STATUS_COLORS: Record<string, string> = { ACTIVE: "#10b981", DRAFT: "#93c5fd", EXPIRED: "#cbd5e1", TERMINATED: "#f87171", CANCELLED: "#fbbf24" };
 
 async function load(user: Awaited<ReturnType<typeof getCurrentUser>>, key: "properties" | "leases" | "payments" | "tenants", sort?: string) {
   const def = RESOURCES[key];
@@ -55,10 +55,10 @@ export default async function DashboardPage() {
   const slices = [...statusCount.entries()].map(([name, value]) => ({ name: name.charAt(0) + name.slice(1).toLowerCase(), value, color: STATUS_COLORS[name] ?? "#94a3b8" }));
 
   const kpis = [
-    properties && { label: "Properties", value: properties.total, note: `${available} available now`, Icon: Home, tone: "blue" as const, solid: true, progress: properties.rows.length ? (available / properties.rows.length) * 100 : 0, href: "/properties" },
-    properties && { label: "Occupancy", value: occupancy, format: "percent" as const, note: `${leased} of ${properties.rows.length} properties leased`, Icon: Percent, tone: "orange" as const, progress: occupancy, href: "/properties" },
-    leases && { label: "Active leases", value: activeLeases.length, note: `${endingSoon} ending within 90 days`, Icon: FileSignature, tone: "blue" as const, progress: leases.rows.length ? (activeLeases.length / leases.rows.length) * 100 : 0, href: "/leases" },
-    payments && { label: "Rent collected", value: collected, format: "money" as const, note: `${payments.total} ${payments.total === 1 ? "payment" : "payments"} recorded`, Icon: Wallet, tone: "orange" as const, solid: true, href: "/payments" },
+    properties && { label: "Properties", value: properties.total, note: `${available} available now`, Icon: Home, tone: "blue" as const, progress: properties.rows.length ? (available / properties.rows.length) * 100 : 0, href: "/properties" },
+    properties && { label: "Occupancy", value: occupancy, format: "percent" as const, note: `${leased} of ${properties.rows.length} properties leased`, Icon: Percent, tone: "green" as const, progress: occupancy, href: "/properties" },
+    leases && { label: "Active leases", value: activeLeases.length, note: `${endingSoon} ending within 90 days`, Icon: FileSignature, tone: "violet" as const, progress: leases.rows.length ? (activeLeases.length / leases.rows.length) * 100 : 0, href: "/leases" },
+    payments && { label: "Rent collected", value: collected, format: "money" as const, note: `${payments.total} ${payments.total === 1 ? "payment" : "payments"} recorded`, Icon: Wallet, tone: "orange" as const, href: "/payments" },
   ].filter((k): k is NonNullable<typeof k> => !!k);
 
   const canLease = can(user, "LEASE:CREATE");
@@ -106,7 +106,7 @@ export default async function DashboardPage() {
               <ul className="divide-y divide-line">
                 {payments.rows.slice(0, 5).map((p) => (
                   <li key={p.id}>
-                    <Link href={`/payments/${p.id}`} className="-mx-3 flex items-center justify-between gap-3 rounded-xl px-3 py-3 transition hover:bg-brand-50">
+                    <Link href={`/payments/${p.id}`} className="-mx-3 flex items-center justify-between gap-3 rounded-lg px-3 py-3 transition hover:bg-slate-50">
                       <span className="flex min-w-0 items-center gap-3">
                         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-600"><Wallet className="size-4" aria-hidden /></span>
                         <span className="min-w-0">
@@ -134,7 +134,7 @@ export default async function DashboardPage() {
                   const days = Math.round((new Date(String(l.endDate)).getTime() - today) / DAY);
                   return (
                     <li key={l.id}>
-                      <Link href={`/leases/${l.id}`} className="-mx-3 flex items-center justify-between gap-3 rounded-xl px-3 py-3 transition hover:bg-brand-50">
+                      <Link href={`/leases/${l.id}`} className="-mx-3 flex items-center justify-between gap-3 rounded-lg px-3 py-3 transition hover:bg-slate-50">
                         <span className="flex min-w-0 items-center gap-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700"><CalendarClock className="size-4" aria-hidden /></span>
                           <span className="min-w-0">
@@ -159,15 +159,15 @@ export default async function DashboardPage() {
       </div>
 
       {tenants && (
-        <Card className="flex animate-fade-up flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-brand-700 to-brand-900 text-white" style={{ animationDelay: "560ms" }}>
+        <Card className="flex animate-fade-up flex-wrap items-center justify-between gap-4 bg-brand-50/60" style={{ animationDelay: "560ms" }}>
           <div className="flex items-center gap-4">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20"><Building2 className="size-6 text-accent-300" aria-hidden /></span>
+            <span className="flex size-11 items-center justify-center rounded-lg bg-white text-brand-600 ring-1 ring-brand-100"><Building2 className="size-5" aria-hidden /></span>
             <div>
-              <p className="text-base font-semibold">{tenants.total} {tenants.total === 1 ? "tenant" : "tenants"} in your portfolio</p>
-              <p className="text-sm text-brand-100/80">Keep contact details up to date so leases and payments stay accurate.</p>
+              <p className="text-base font-semibold text-ink">{tenants.total} {tenants.total === 1 ? "tenant" : "tenants"} in your portfolio</p>
+              <p className="text-sm text-ink-muted">Keep contact details up to date so leases and payments stay accurate.</p>
             </div>
           </div>
-          <Link href="/tenants" className={buttonClass("accent")}>Open tenants <ArrowRight aria-hidden /></Link>
+          <Link href="/tenants" className={buttonClass("primary")}>Open tenants <ArrowRight aria-hidden /></Link>
         </Card>
       )}
     </div>

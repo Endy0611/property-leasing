@@ -35,7 +35,7 @@ export function DeleteButton({ resource, id, label }: { resource: string; id: nu
           </Button>
         </Dialog.Trigger>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 animate-fade-in bg-brand-950/50 backdrop-blur-sm" />
+          <Dialog.Overlay className="fixed inset-0 z-50 animate-fade-in bg-slate-900/40 backdrop-blur-sm" />
           <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 animate-pop rounded-card bg-white p-6 shadow-pop">
             <div className="flex gap-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600"><TriangleAlert className="size-5" aria-hidden /></span>

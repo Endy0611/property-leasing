@@ -6,17 +6,17 @@ import { cn } from "@/lib/utils";
 
 /** Text input, select and textarea share this look. */
 export const inputClass =
-  "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-slate-400 hover:border-brand-300 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-ink-muted aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-100";
+  "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink transition placeholder:text-slate-400 hover:border-brand-300 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-ink-muted aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-100";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-brand-700 text-white shadow-sm hover:bg-brand-800 hover:shadow-pop",
-        accent: "bg-accent-500 text-white shadow-sm hover:bg-accent-600 hover:shadow-pop",
-        secondary: "border border-line bg-white text-ink hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800",
-        ghost: "text-ink-muted hover:bg-brand-50 hover:text-brand-800",
+        primary: "bg-brand-600 text-white shadow-sm hover:bg-brand-700",
+        accent: "bg-accent-500 text-white shadow-sm hover:bg-accent-600",
+        secondary: "border border-line bg-white text-ink shadow-sm hover:bg-slate-50 hover:border-slate-300",
+        ghost: "text-ink-muted hover:bg-slate-100 hover:text-ink",
         danger: "bg-red-600 text-white shadow-sm hover:bg-red-700",
       },
       size: { default: "h-10 px-4", sm: "h-8 px-3 text-xs", icon: "size-10" },
@@ -79,7 +79,7 @@ export function Alert({ tone = "error", children }: { tone?: "error" | "success"
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="animate-fade-up rounded-card border border-dashed border-brand-200 bg-white p-12 text-center shadow-card">
-      <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+      <div className="mx-auto flex size-14 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
         <Inbox className="size-7" aria-hidden />
       </div>
       <p className="mt-4 text-base font-semibold text-ink">{title}</p>
@@ -90,7 +90,7 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
 
 /** White surface used by every block on a page. */
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn("rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 hover:border-brand-200 hover:shadow-pop sm:p-6", className)} />;
+  return <div {...props} className={cn("rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 hover:border-slate-300 sm:p-6", className)} />;
 }
 
 export function CardTitle({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
@@ -106,5 +106,5 @@ export function CardTitle({ title, hint, action }: { title: string; hint?: strin
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-shimmer rounded-xl bg-[linear-gradient(110deg,var(--color-brand-50)_30%,#fff_50%,var(--color-brand-50)_70%)] bg-[length:200%_100%]", className)} />;
+  return <div className={cn("animate-shimmer rounded-lg bg-[linear-gradient(110deg,var(--color-brand-50)_30%,#fff_50%,var(--color-brand-50)_70%)] bg-[length:200%_100%]", className)} />;
 }

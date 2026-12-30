@@ -25,14 +25,14 @@ export function ResourceTable({ def, rows, canOpen }: { def: ResourceDef; rows: 
       <table className="min-w-full text-sm">
         <caption className="sr-only">{def.plural}</caption>
         <thead>
-          <tr className="border-b border-line bg-brand-50/60 text-left text-xs font-semibold uppercase tracking-wider text-brand-800">
+          <tr className="border-b border-line bg-slate-50 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             {def.columns.map((c) => <th key={c.key} scope="col" className="whitespace-nowrap px-5 py-3.5">{c.label}</th>)}
             <th scope="col" className="px-5 py-3.5"><span className="sr-only">Actions</span></th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
           {rows.map((r, i) => (
-            <tr key={r.id} className="group animate-fade-up transition-colors hover:bg-brand-50/50" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
+            <tr key={r.id} className="group animate-fade-up transition-colors hover:bg-slate-50" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
               {def.columns.map((c, ci) => (
                 <td key={c.key} className="whitespace-nowrap px-5 py-4 text-ink">
                   {ci === 0 && canOpen ? <Link href={`/${def.key}/${r.id}`} className="font-semibold text-brand-700 hover:text-brand-900 hover:underline">{renderCell(c, r)}</Link> : renderCell(c, r)}
