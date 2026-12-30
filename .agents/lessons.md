@@ -4,3 +4,11 @@ One line each: `- <trap> -> <what to do>`. Keep it under 40 lines. Merge or dele
 
 - Spring Boot with a plain `ddl-auto=update` hides schema mistakes -> `dev` and `prod` both use Flyway, and `ddl-auto` is `validate`
 - A date-overlap check done only in Java can be raced by two requests -> back it with the PostgreSQL exclusion constraint on active leases
+- Tailwind 4 on Next 16 shows "Unknown at rule @theme" -> add `turbopack.rules['*.css'].loaders=['@tailwindcss/turbopack']` in next.config.ts
+- Deleting a route leaves stale `.next/types` and typecheck fails -> `rm -rf .next` then rebuild
+- Default ports 5432/8080/3000 are taken on this machine -> use Postgres 5433, API 8081, web 3001
+- JDK 21 only is installed -> Java 25 comes from the Gradle toolchain (foojay), do not change `languageVersion`
+- Docker Desktop may be stopped -> start it and wait for `docker info` before `docker compose up`
+- mermaid-cli finds no Chrome -> point `executablePath` at Edge in the puppeteer config
+- Git Bash rewrites arguments starting with `/` -> `export MSYS_NO_PATHCONV=1`; `/tmp` is not visible to Windows python, use the scratchpad
+- Traycer browser `repl` can hang after navigation -> wrap in `Promise.race` with a timeout, verify via server logs or curl
