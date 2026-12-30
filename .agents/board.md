@@ -8,7 +8,6 @@ Ports (other projects use 5432/8080/3000 on this machine): Postgres 5433, API 80
 (none)
 
 ## Ready (in order)
-- C-010 Security: JWT login, method security, CORS, 401/403 bodies, tests (P3)
 - C-011 property-type API+tests (P4) then web (P5)
 - C-012 owner, C-013 agent, C-014 tenant, C-015 property, C-016 lease (overlap, status moves, agent scope), C-017 payment
 - C-018 users/roles/permissions admin API + UI
@@ -35,6 +34,10 @@ Next.js 16.5 scaffold (build/lint/typecheck ok, cacheComponents removed, standal
 ### C-008 + C-009 (DONE)
 C-008 API foundation: ApiResponse/PageResponse, error handler, exceptions, Testcontainers base, V1 extension; C-009 Auth schema (app_user, role, permission, user_role, role_permission) + entities + seed of roles/permissions + dev users.
 API foundation (ApiResponse, PageResponse, ErrorResponse, GlobalExceptionHandler, PageRequests, BaseEntity, auditing, Swagger bearer, Testcontainers base). V1 btree_gist, V2 auth schema, V3 seed 4 roles/40 permissions (matrix tested), dev users in db/dev V1000 (dev profile only, out-of-order). Entities AppUser/Role/Permission + repos. 6 tests pass. Security is a permit-all stub until C-010.
+
+### C-010 (DONE)
+C-010 Security: JWT login, method security, CORS, 401/403 bodies, tests.
+JWT login (HS256, Nimbus), /auth/me, user reloaded per request, method security, JSON 401/403, CORS; 14 new tests
 
 ## Later
 - Nothing parked.

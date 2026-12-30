@@ -4,3 +4,7 @@ spring:
 logging:
   level:
     root: WARN
+app:
+  jwt:
+    secret: test-only-secret-with-at-least-32-bytes-0123456789
+    expires-minutes: 5

@@ -12,6 +12,11 @@ spring:
   jpa:
     show-sql: false
 
+app:
+  jwt:
+    # dev-only fallback so a fresh clone runs. prod has no default.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-at-least-32-bytes-long}
+
 springdoc:
   api-docs:
     enabled: true
