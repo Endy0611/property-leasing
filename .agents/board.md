@@ -52,5 +52,9 @@ API + tests; AuthUser.agentId filled
 .
 API + 9 tests; effectiveStatus wired in C-016
 
+### C-016 (DONE)
+.
+lease CRUD, status moves, overlap 409, agent scope, 19 tests
+
 ## Later
 - Nothing parked.
