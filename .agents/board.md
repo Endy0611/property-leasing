@@ -8,10 +8,8 @@ Ports (other projects use 5432/8080/3000 on this machine): Postgres 5433, API 80
 (none)
 
 ## Ready (in order)
-- C-011 property-type API+tests (P4) then web (P5)
 - C-012 owner, C-013 agent, C-014 tenant, C-015 property, C-016 lease (overlap, status moves, agent scope), C-017 payment
 - C-018 users/roles/permissions admin API + UI
-- C-019 Login, route guard, dashboard shell (P5) - done before first resource UI
 - C-020 Seed data with edge cases (dev-only folder) (P6)
 - C-021 Docker full stack (api + web Dockerfiles, compose profile `full`) + `scripts/run-all.sh` (P6)
 - C-022 Test report, README, `docs/setup.sql`, final review (P6)
@@ -38,6 +36,10 @@ API foundation (ApiResponse, PageResponse, ErrorResponse, GlobalExceptionHandler
 ### C-010 (DONE)
 C-010 Security: JWT login, method security, CORS, 401/403 bodies, tests.
 JWT login (HS256, Nimbus), /auth/me, user reloaded per request, method security, JSON 401/403, CORS; 14 new tests
+
+### C-011 + C-019 (DONE)
+C-011 property-type API+tests; C-019 Login, route guard, dashboard shell.
+API+UI done, verified live
 
 ## Later
 - Nothing parked.
