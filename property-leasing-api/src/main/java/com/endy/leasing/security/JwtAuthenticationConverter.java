@@ -51,6 +51,6 @@ public class JwtAuthenticationConverter implements Converter<Jwt, UsernamePasswo
                 .flatMap(r -> r.getPermissions().stream())
                 .map(p -> p.getCode())
                 .collect(Collectors.toCollection(java.util.TreeSet::new));
-        return new AuthUser(user.getId(), user.getEmail(), user.getFullName(), null, roles, permissions);
+        return new AuthUser(user.getId(), user.getEmail(), user.getFullName(), user.getAgentId(), roles, permissions);
     }
 }

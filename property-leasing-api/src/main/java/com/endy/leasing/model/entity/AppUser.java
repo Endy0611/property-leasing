@@ -32,6 +32,10 @@ public class AppUser extends BaseEntity {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    /** Set for AGENT users: the agent row whose leases and payments this user may see. */
+    @Column(name = "agent_id")
+    private Long agentId;
+
     @ManyToMany
     @JoinTable(name = "user_role",
             joinColumns = @JoinColumn(name = "user_id"),
