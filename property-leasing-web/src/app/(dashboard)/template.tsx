@@ -1,0 +1,3 @@
+export default function Template({ children }: { children: React.ReactNode }) {
+  return <div className="mx-auto w-full max-w-7xl animate-fade-up">{children}</div>;
+}

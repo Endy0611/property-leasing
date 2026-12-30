@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { logoutAction } from "@/action/auth";
-import { Sidebar, type NavItem } from "@/components/shared/Sidebar";
+import { AppShell, type NavItem } from "@/components/shared/AppShell";
 import { NAV, RESOURCES } from "@/lib/resources";
 import { can, getCurrentUser } from "@/service/auth";
 
@@ -17,9 +17,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (can(user, "ROLE:READ")) items.push({ href: "/roles", label: "Roles and permissions" });
 
   return (
-    <div className="flex flex-1 flex-col md:block">
-      <Sidebar items={items} userName={user.fullName} roles={user.roles} logout={logoutAction} />
-      <main className="flex-1 p-4 sm:p-6 md:ml-60">{children}</main>
-    </div>
+    <AppShell items={items} userName={user.fullName} roles={user.roles} logout={logoutAction}>
+      {children}
+    </AppShell>
   );
 }

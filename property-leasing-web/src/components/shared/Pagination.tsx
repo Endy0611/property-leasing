@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/controls";
 
@@ -15,14 +16,15 @@ export function Pagination({ basePath, params, page, totalPages, totalElements }
     sp.set("page", String(p));
     return `${basePath}?${sp.toString()}`;
   };
+  const disabled = `${buttonClass("secondary", "sm")} opacity-50`;
   return (
-    <nav aria-label="Pagination" className="mt-4 flex items-center justify-between text-sm text-slate-600">
+    <nav aria-label="Pagination" className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-muted">
       <span>
         {totalElements} {totalElements === 1 ? "record" : "records"} - page {totalPages === 0 ? 0 : page + 1} of {totalPages}
       </span>
       <div className="flex gap-2">
-        {page > 0 ? <Link className={buttonClass("secondary")} href={href(page - 1)}>Previous</Link> : <span className={`${buttonClass("secondary")} opacity-50`} aria-disabled>Previous</span>}
-        {page + 1 < totalPages ? <Link className={buttonClass("secondary")} href={href(page + 1)}>Next</Link> : <span className={`${buttonClass("secondary")} opacity-50`} aria-disabled>Next</span>}
+        {page > 0 ? <Link className={buttonClass("secondary", "sm")} href={href(page - 1)}><ChevronLeft aria-hidden /> Previous</Link> : <span className={disabled} aria-disabled><ChevronLeft aria-hidden /> Previous</span>}
+        {page + 1 < totalPages ? <Link className={buttonClass("secondary", "sm")} href={href(page + 1)}>Next <ChevronRight aria-hidden /></Link> : <span className={disabled} aria-disabled>Next <ChevronRight aria-hidden /></span>}
       </div>
     </nav>
   );
