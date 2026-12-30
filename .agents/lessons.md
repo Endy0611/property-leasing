@@ -12,3 +12,5 @@ One line each: `- <trap> -> <what to do>`. Keep it under 40 lines. Merge or dele
 - mermaid-cli finds no Chrome -> point `executablePath` at Edge in the puppeteer config
 - Git Bash rewrites arguments starting with `/` -> `export MSYS_NO_PATHCONV=1`; `/tmp` is not visible to Windows python, use the scratchpad
 - Traycer browser `repl` can hang after navigation -> wrap in `Promise.race` with a timeout, verify via server logs or curl
+- Docker Desktop lives at %LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe (not Program Files) -> start it from there
+- A null Long parameter in a JPQL `is null` test binds as bytea in PostgreSQL (500) -> pass 0 as 'no filter' (ids start at 1) or use a Specification
