@@ -55,10 +55,10 @@ export default async function DashboardPage() {
   const slices = [...statusCount.entries()].map(([name, value]) => ({ name: name.charAt(0) + name.slice(1).toLowerCase(), value, color: STATUS_COLORS[name] ?? "#94a3b8" }));
 
   const kpis = [
-    properties && { label: "Properties", value: properties.total, note: `${available} available now`, Icon: Home, tone: "blue" as const },
-    properties && { label: "Occupancy", value: occupancy, format: "percent" as const, note: `${leased} of ${properties.rows.length} properties leased`, Icon: Percent, tone: "orange" as const },
-    leases && { label: "Active leases", value: activeLeases.length, note: `${endingSoon} ending within 90 days`, Icon: FileSignature, tone: "blue" as const },
-    payments && { label: "Rent collected", value: collected, format: "money" as const, note: `${payments.total} ${payments.total === 1 ? "payment" : "payments"} recorded`, Icon: Wallet, tone: "orange" as const },
+    properties && { label: "Properties", value: properties.total, note: `${available} available now`, Icon: Home, tone: "blue" as const, solid: true, progress: properties.rows.length ? (available / properties.rows.length) * 100 : 0, href: "/properties" },
+    properties && { label: "Occupancy", value: occupancy, format: "percent" as const, note: `${leased} of ${properties.rows.length} properties leased`, Icon: Percent, tone: "orange" as const, progress: occupancy, href: "/properties" },
+    leases && { label: "Active leases", value: activeLeases.length, note: `${endingSoon} ending within 90 days`, Icon: FileSignature, tone: "blue" as const, progress: leases.rows.length ? (activeLeases.length / leases.rows.length) * 100 : 0, href: "/leases" },
+    payments && { label: "Rent collected", value: collected, format: "money" as const, note: `${payments.total} ${payments.total === 1 ? "payment" : "payments"} recorded`, Icon: Wallet, tone: "orange" as const, solid: true, href: "/payments" },
   ].filter((k): k is NonNullable<typeof k> => !!k);
 
   const canLease = can(user, "LEASE:CREATE");

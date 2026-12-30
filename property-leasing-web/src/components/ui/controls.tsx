@@ -9,7 +9,7 @@ export const inputClass =
   "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-slate-400 hover:border-brand-300 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-ink-muted aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-100";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -90,7 +90,7 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
 
 /** White surface used by every block on a page. */
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn("rounded-card border border-line bg-white p-5 shadow-card sm:p-6", className)} />;
+  return <div {...props} className={cn("rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 hover:border-brand-200 hover:shadow-pop sm:p-6", className)} />;
 }
 
 export function CardTitle({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {

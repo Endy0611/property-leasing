@@ -75,9 +75,9 @@ function NavLinks({ items, collapsed, pathname, onNavigate }: { items: NavItem[]
                 const link = (
                   <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-200",
+                      "group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200",
                       collapsed && "justify-center",
-                      active ? "text-white" : "text-brand-100/80 hover:bg-white/5 hover:text-white",
+                      active ? "text-white" : "text-brand-100/80 hover:translate-x-1 hover:bg-white/10 hover:text-white",
                     )}>
                     {active && (
                       <motion.span layoutId={collapsed ? "nav-pill-c" : "nav-pill"} className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-white/10"
