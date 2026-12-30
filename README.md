@@ -22,6 +22,8 @@ scripts/run-all.sh --docker   # everything in containers (docker compose --profi
 scripts/run-all.sh --down     # stop the containers (data is kept in the volume)
 ```
 
+On Windows `cmd` or PowerShell use `scripts\run-all.cmd --docker` (it calls Git Bash), or skip the script: `docker compose --profile full up -d --build`.
+
 Or by hand:
 
 ```bash
