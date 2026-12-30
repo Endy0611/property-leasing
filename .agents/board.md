@@ -44,5 +44,9 @@ API+UI done, verified live
 C-012 owner, C-013 agent, C-014 tenant, C-015 property, C-016 lease (overlap, status moves, agent scope), C-017 payment.
 API + tests (UI via generic screens)
 
+### C-013 + C-014 (DONE)
+.
+API + tests; AuthUser.agentId filled
+
 ## Later
 - Nothing parked.
