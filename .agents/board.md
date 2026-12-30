@@ -8,8 +8,6 @@ Ports (other projects use 5432/8080/3000 on this machine): Postgres 5433, API 80
 (none)
 
 ## Ready (in order)
-- C-008 API foundation: ApiResponse/PageResponse, error handler, exceptions, Testcontainers base, V1 extension (P3)
-- C-009 Auth schema (app_user, role, permission, user_role, role_permission) + entities + seed of roles/permissions + dev users (P3)
 - C-010 Security: JWT login, method security, CORS, 401/403 bodies, tests (P3)
 - C-011 property-type API+tests (P4) then web (P5)
 - C-012 owner, C-013 agent, C-014 tenant, C-015 property, C-016 lease (overlap, status moves, agent scope), C-017 payment
@@ -33,6 +31,10 @@ Spring Boot 4.2.1, JDK 25 via Gradle toolchain (foojay; machine has JDK 21 only)
 ### C-003 + C-004 + C-005 + C-006 + C-007 (DONE)
 C-003 Frontend scaffold with the folder structure; C-004 Data dictionary + assumptions; C-005 ER diagram; C-006 Relational model; C-007 Class diagram.
 Next.js 16.5 scaffold (build/lint/typecheck ok, cacheComponents removed, standalone output, port 3001). Docs 01-04 written; diagrams exported to docs/img (svg+png) via mermaid-cli with Edge. Human: check diagrams readable.
+
+### C-008 + C-009 (DONE)
+C-008 API foundation: ApiResponse/PageResponse, error handler, exceptions, Testcontainers base, V1 extension; C-009 Auth schema (app_user, role, permission, user_role, role_permission) + entities + seed of roles/permissions + dev users.
+API foundation (ApiResponse, PageResponse, ErrorResponse, GlobalExceptionHandler, PageRequests, BaseEntity, auditing, Swagger bearer, Testcontainers base). V1 btree_gist, V2 auth schema, V3 seed 4 roles/40 permissions (matrix tested), dev users in db/dev V1000 (dev profile only, out-of-order). Entities AppUser/Role/Permission + repos. 6 tests pass. Security is a permit-all stub until C-010.
 
 ## Later
 - Nothing parked.
