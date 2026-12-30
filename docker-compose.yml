@@ -1,0 +1,48 @@
+# Property Leasing: local stack.
+#   docker compose up -d postgres          -> database only (dev: run API and web on the host)
+#   docker compose --profile tools up -d   -> database + pgAdmin
+# Values come from .env (copy .env.example). Host ports avoid 5432/8080/3000 on purpose.
+name: property-leasing
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: leasing-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-leasing}
+      POSTGRES_USER: ${POSTGRES_USER:-leasing}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-leasing_dev}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - leasing_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: leasing-pgadmin
+    profiles: ["tools"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@leasing.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin_dev}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - leasing_pgadmin:/var/lib/pgadmin
+
+volumes:
+  leasing_pgdata:
+  leasing_pgadmin:
