@@ -12,6 +12,7 @@ import com.endy.leasing.model.entity.Property;
 import com.endy.leasing.model.entity.Tenant;
 import com.endy.leasing.repository.AgentRepository;
 import com.endy.leasing.repository.LeaseRepository;
+import com.endy.leasing.repository.PaymentRepository;
 import com.endy.leasing.repository.PropertyRepository;
 import com.endy.leasing.repository.TenantRepository;
 import com.endy.leasing.security.RecordScope;
@@ -41,6 +42,7 @@ public class LeaseServiceImpl implements LeaseService {
     private final PropertyRepository propertyRepository;
     private final TenantRepository tenantRepository;
     private final AgentRepository agentRepository;
+    private final PaymentRepository paymentRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -49,8 +51,15 @@ public class LeaseServiceImpl implements LeaseService {
         String st = status == null || status.isBlank() ? null : status.trim().toUpperCase();
         long scope = RecordScope.agentScope(SecurityUtils.currentUser());
         long agentFilter = scope != 0 ? scope : (agentId == null ? 0L : agentId);
-        return PageResponse.from(repository.search(term, st, propertyId == null ? 0L : propertyId,
-                tenantId == null ? 0L : tenantId, agentFilter, pageable), this::toResponse);
+        var page = repository.search(term, st, propertyId == null ? 0L : propertyId,
+                tenantId == null ? 0L : tenantId, agentFilter, pageable);
+        Map<Long, BigDecimal> totals = new java.util.HashMap<>();
+        if (!page.isEmpty()) {
+            for (Object[] row : paymentRepository.totalsForLeases(page.getContent().stream().map(Lease::getId).toList())) {
+                totals.put((Long) row[0], (BigDecimal) row[1]);
+            }
+        }
+        return PageResponse.from(page, l -> toResponse(l, totals.getOrDefault(l.getId(), BigDecimal.ZERO)));
     }
 
     @Override
@@ -201,10 +210,13 @@ public class LeaseServiceImpl implements LeaseService {
     }
 
     private LeaseResponse toResponse(Lease l) {
-        // paidTotal is filled in by the payment card (C-017).
+        return toResponse(l, paymentRepository.totalForLease(l.getId()));
+    }
+
+    private LeaseResponse toResponse(Lease l, BigDecimal paidTotal) {
         return new LeaseResponse(l.getId(), l.getLeaseNo(), l.getProperty().getId(), l.getProperty().getCode(), l.getProperty().getTitle(),
                 l.getTenant().getId(), l.getTenant().getFullName(), l.getAgent().getId(), l.getAgent().getFullName(),
-                l.getStartDate(), l.getEndDate(), l.getMonthlyRent(), l.getDeposit(), l.getStatus(), BigDecimal.ZERO,
+                l.getStartDate(), l.getEndDate(), l.getMonthlyRent(), l.getDeposit(), l.getStatus(), paidTotal,
                 l.getCreatedAt(), l.getUpdatedAt());
     }
 
