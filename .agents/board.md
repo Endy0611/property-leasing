@@ -8,7 +8,6 @@ Ports (other projects use 5432/8080/3000 on this machine): Postgres 5433, API 80
 (none)
 
 ## Ready (in order)
-- C-021 Docker full stack (api + web Dockerfiles, compose profile `full`) + `scripts/run-all.sh` (P6)
 - C-022 Test report, README, `docs/setup.sql`, final review (P6)
 
 ## Review
@@ -65,6 +64,10 @@ users CRUD + roles/permissions API and UI; 113 backend tests
 ### C-020 (DONE)
 C-020 Seed data with edge cases (dev-only folder).
 dev seed V1001: 8 properties, 9 leases, 12 payments, agent@leasing.local
+
+### C-021 (DONE)
+C-021 Docker full stack (api + web Dockerfiles, compose profile `full`) + `scripts/run-all.sh`.
+api+web Dockerfiles, compose profile full verified end to end, scripts/run-all.sh, docs/setup.sql
 
 ## Later
 - Nothing parked.
