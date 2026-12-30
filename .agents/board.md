@@ -48,5 +48,9 @@ API + tests (UI via generic screens)
 .
 API + tests; AuthUser.agentId filled
 
+### C-015 (DONE)
+.
+API + 9 tests; effectiveStatus wired in C-016
+
 ## Later
 - Nothing parked.
